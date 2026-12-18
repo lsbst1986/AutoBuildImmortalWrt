@@ -1,6 +1,6 @@
 #!/bin/bash
 # Log file for debugging
-source shell/apk-custom-packages-arm.sh
+source shell/apk-custom-packages.sh
 echo "第三方APK软件包: $CUSTOM_PACKAGES"
 LOGFILE="/tmp/uci-defaults-log.txt"
 echo "Starting 99-custom.sh at $(date)" >> $LOGFILE
@@ -36,7 +36,7 @@ else
 
   echo "✅ Run files copied to extra-packages:"
   # 解压并拷贝apk到packages目录
-  sh shell/apk-prepare-packages-arm.sh
+  sh shell/apk-prepare-packages.sh
   ls -lah /home/build/immortalwrt/packages/
 fi
 
@@ -105,6 +105,7 @@ if echo "$PACKAGES" | grep -q "luci-app-ssr-plus"; then
 else
     echo "⚪️ 未选择 luci-app-ssr-plus"
 fi
+
 
 make image PROFILE=$PROFILE PACKAGES="$PACKAGES" FILES="/home/build/immortalwrt/files" ROOTFS_PARTSIZE=$ROOTFS_PARTSIZE
 

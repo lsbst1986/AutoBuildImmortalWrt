@@ -106,25 +106,6 @@ else
     echo "⚪️ 未选择 luci-app-ssr-plus"
 fi
 
-# OpenWrt 25.12 APK 架构兼容
-# 主架构保持 aarch64_cortex-a53，额外允许安装 aarch64_generic 软件包
-# 仅修改 ImageBuilder 容器内的 Makefile，不修改仓库其他文件
-if ! grep -qF -- '--arch $(ARCH_PACKAGES)' Makefile; then
-    echo "Error: ImageBuilder Makefile 中未找到 APK 架构参数，停止构建。"
-    exit 1
-fi
-
-ARCH_ARG_COUNT=$(grep -Fc -- '--arch $(ARCH_PACKAGES)' Makefile)
-if [ "$ARCH_ARG_COUNT" -lt 2 ]; then
-    echo "Error: ImageBuilder APK 架构参数不完整，停止构建。"
-    exit 1
-fi
-
-sed -i 's/--arch $(ARCH_PACKAGES)/--arch $(ARCH_PACKAGES) --arch aarch64_generic/g' Makefile
-
-echo "已添加 APK 兼容架构 aarch64_generic："
-grep -nF -- '--arch $(ARCH_PACKAGES)' Makefile
-
 make image PROFILE=$PROFILE PACKAGES="$PACKAGES" FILES="/home/build/immortalwrt/files" ROOTFS_PARTSIZE=$ROOTFS_PARTSIZE
 
 if [ $? -ne 0 ]; then
